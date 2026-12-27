@@ -1,0 +1,66 @@
+{
+  "probes": [
+    {
+      "case": "baseline",
+      "route": "local 127.0.0.1 dev lo src 127.0.0.1 uid 0 ",
+      "listener": "LISTEN 0      3      127.0.0.1:18080 0.0.0.0:*",
+      "before": "Chain INPUT (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination",
+      "source_port": 59968,
+      "state": "ESTAB 0      0      127.0.0.1:59968 127.0.0.1:18080",
+      "result": "reply",
+      "after": "Chain INPUT (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination"
+    },
+    {
+      "case": "blocked",
+      "route": "local 127.0.0.1 dev lo src 127.0.0.1 uid 0 ",
+      "listener": "LISTEN 0      3      127.0.0.1:18080 0.0.0.0:*",
+      "before": "Chain INPUT (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 DROP       6    --  lo     *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 flags:0x17/0x02",
+      "source_port": 59976,
+      "state": "SYN-SENT 0      1      127.0.0.1:59976 127.0.0.1:18080",
+      "result": "pending at 400 ms",
+      "after": "Chain INPUT (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       1       60 DROP       6    --  lo     *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 flags:0x17/0x02"
+    },
+    {
+      "case": "repaired",
+      "route": "local 127.0.0.1 dev lo src 127.0.0.1 uid 0 ",
+      "listener": "LISTEN 0      3      127.0.0.1:18080 0.0.0.0:*",
+      "before": "Chain INPUT (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination",
+      "source_port": 59978,
+      "state": "ESTAB 0      0      127.0.0.1:59978 127.0.0.1:18080",
+      "result": "reply",
+      "after": "Chain INPUT (policy ACCEPT 8 packets, 434 bytes)\n    pkts      bytes target     prot opt in     out     source               destination"
+    }
+  ],
+  "syn_frames": [
+    {
+      "frame.number": "1",
+      "tcp.srcport": "59968",
+      "tcp.dstport": "18080",
+      "tcp.flags": "0x0002"
+    },
+    {
+      "frame.number": "2",
+      "tcp.srcport": "18080",
+      "tcp.dstport": "59968",
+      "tcp.flags": "0x0012"
+    },
+    {
+      "frame.number": "11",
+      "tcp.srcport": "59976",
+      "tcp.dstport": "18080",
+      "tcp.flags": "0x0002"
+    },
+    {
+      "frame.number": "12",
+      "tcp.srcport": "59978",
+      "tcp.dstport": "18080",
+      "tcp.flags": "0x0002"
+    },
+    {
+      "frame.number": "13",
+      "tcp.srcport": "18080",
+      "tcp.dstport": "59978",
+      "tcp.flags": "0x0012"
+    }
+  ]
+}

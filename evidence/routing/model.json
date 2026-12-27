@@ -1,0 +1,35 @@
+{
+  "routeproof_commit": "575daa6130ae7dee1b4d261a8b859f3f9f378739",
+  "predictions": [
+    {
+      "case": "baseline",
+      "passed": true,
+      "reason": "Request and reply delivered"
+    },
+    {
+      "case": "latent",
+      "passed": true,
+      "reason": "Request and reply delivered"
+    },
+    {
+      "case": "failover",
+      "passed": true,
+      "reason": "Request and reply delivered"
+    },
+    {
+      "case": "broken",
+      "passed": false,
+      "reason": "Return path failed. core lost 10.251.10.0/28. Link primary is down"
+    },
+    {
+      "case": "repaired",
+      "passed": true,
+      "reason": "Request and reply delivered"
+    },
+    {
+      "case": "restored",
+      "passed": true,
+      "reason": "Request and reply delivered"
+    }
+  ]
+}

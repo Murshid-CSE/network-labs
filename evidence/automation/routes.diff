@@ -1,0 +1,14 @@
+--- before
++++ withdrawn
+@@ -3,4 +3,3 @@
+ interfaces | transit UP
+ neighbors | 192.0.2.2 dev transit lladdr 02:00:00:00:00:02 PERMANENT
+ routes | 192.0.2.0/30 dev transit proto kernel scope link src 192.0.2.1
+-routes | 198.51.100.0/24 via 192.0.2.2 dev transit metric 25
+--- withdrawn
++++ restored
+@@ -3,3 +3,4 @@
+ interfaces | transit UP
+ neighbors | 192.0.2.2 dev transit lladdr 02:00:00:00:00:02 PERMANENT
+ routes | 192.0.2.0/30 dev transit proto kernel scope link src 192.0.2.1
++routes | 198.51.100.0/24 via 192.0.2.2 dev transit metric 25

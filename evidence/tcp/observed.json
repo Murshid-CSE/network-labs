@@ -1,0 +1,50 @@
+{
+  "frames": [
+    {
+      "frame.number": "1",
+      "frame.time_relative": "0.000000000",
+      "tcp.srcport": "37096",
+      "tcp.dstport": "8443",
+      "tcp.flags": "0x0002",
+      "tcp.seq": "0",
+      "tcp.ack": "0",
+      "tcp.len": "0",
+      "tls.handshake.type": ""
+    },
+    {
+      "frame.number": "2",
+      "frame.time_relative": "0.000035000",
+      "tcp.srcport": "8443",
+      "tcp.dstport": "37096",
+      "tcp.flags": "0x0012",
+      "tcp.seq": "0",
+      "tcp.ack": "1",
+      "tcp.len": "0",
+      "tls.handshake.type": ""
+    },
+    {
+      "frame.number": "3",
+      "frame.time_relative": "0.000065000",
+      "tcp.srcport": "37096",
+      "tcp.dstport": "8443",
+      "tcp.flags": "0x0010",
+      "tcp.seq": "1",
+      "tcp.ack": "1",
+      "tcp.len": "0",
+      "tls.handshake.type": ""
+    },
+    {
+      "frame.number": "4",
+      "frame.time_relative": "0.001575000",
+      "tcp.srcport": "37096",
+      "tcp.dstport": "8443",
+      "tcp.flags": "0x0018",
+      "tcp.seq": "1",
+      "tcp.ack": "1",
+      "tcp.len": "242",
+      "tls.handshake.type": "1"
+    }
+  ],
+  "negotiated_by_client": "TLSv1.3",
+  "reply_verified": true
+}

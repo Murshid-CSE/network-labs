@@ -1,0 +1,69 @@
+{
+  "lookups": [
+    {
+      "case": "cold",
+      "name": "edge.lab.test.",
+      "type": "A",
+      "rcode": "NOERROR",
+      "answers": [
+        "192.0.2.42"
+      ],
+      "ttl": 60,
+      "soa_ttl": null,
+      "upstream_queries": 1
+    },
+    {
+      "case": "warm",
+      "name": "edge.lab.test.",
+      "type": "A",
+      "rcode": "NOERROR",
+      "answers": [
+        "192.0.2.42"
+      ],
+      "ttl": 59,
+      "soa_ttl": null,
+      "upstream_queries": 0
+    },
+    {
+      "case": "missing",
+      "name": "missing.lab.test.",
+      "type": "A",
+      "rcode": "NXDOMAIN",
+      "answers": [],
+      "ttl": null,
+      "soa_ttl": 30,
+      "upstream_queries": 1
+    }
+  ],
+  "upstream_log": [
+    "edge.lab.test.",
+    "missing.lab.test."
+  ],
+  "queries_on_wire": [
+    {
+      "frame.number": "1",
+      "dns.qry.name": "edge.lab.test",
+      "udp.dstport": "1053"
+    },
+    {
+      "frame.number": "2",
+      "dns.qry.name": "edge.lab.test",
+      "udp.dstport": "5300"
+    },
+    {
+      "frame.number": "5",
+      "dns.qry.name": "edge.lab.test",
+      "udp.dstport": "1053"
+    },
+    {
+      "frame.number": "7",
+      "dns.qry.name": "missing.lab.test",
+      "udp.dstport": "1053"
+    },
+    {
+      "frame.number": "8",
+      "dns.qry.name": "missing.lab.test",
+      "udp.dstport": "5300"
+    }
+  ]
+}
