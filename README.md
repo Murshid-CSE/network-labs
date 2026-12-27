@@ -4,12 +4,12 @@
 
 In a four-node Linux network, the server received two requests and sent two replies. Neither reply reached the client. The backup path carried traffic toward the server, but one router had lost the route back. Restoring that single route brought both replies back while the primary link stayed down.
 
-[Inspect the failure](docs/routing.md) · [Read the six route tables and probe results](evidence/routing/observed.json) · [Check the model](evidence/routing/model.json)
+[Inspect the failure](docs/routing.md) · [Compare all six routing states](evidence/routing/observed.json) · [Check the model](evidence/routing/model.json)
 
 ```mermaid
 flowchart LR
     C[Client] --- E[Edge]
-    E -. Primary down .- K[Core]
+    E -. Primary down .-> K[Core]
     E == Backup request ==> K
     K --- S[Server]
     K -. Missing return route .-> X["No route to client LAN"]
@@ -26,6 +26,10 @@ flowchart LR
 | [Did the resolver use its cache?](docs/dns.md) | Three A lookups generated two upstream queries. One returned NXDOMAIN. | [PCAP](evidence/dns/resolution.pcap) |
 | [Why is a listening service unreachable?](docs/linux.md) | A single dropped SYN left the client in SYN-SENT. Removing the rule restored the reply. | [PCAP](evidence/linux/filter.pcap) |
 | [What changed on the router?](docs/automation.md) | Netmiko observed one static route disappear and return. The interface and neighbor lists stayed stable. | [Diff](evidence/automation/routes.diff) |
+
+## What changes with dynamic routing?
+
+In the [four-router RouteProof lab](https://github.com/Murshid-CSE/RouteProof/tree/17793a359a2317ea2c0c2254396e58258aa8e087/labs/frr), OSPF moved from cost 5 to 11 and back across three link failures and repairs. In a separate BGP run, changing local preference switched the selected path while both links stayed up. The lab includes FRRouting configurations, Linux next hops, neighbor states and timing logs.
 
 ## Check the evidence offline
 
